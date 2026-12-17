@@ -38,18 +38,26 @@ const float REC2020_2_ACES_MAT[3][3] = calculate_rgb_to_rgb_matrix(REC2020_PRI,
 // 0 <= P < Pt : R = sqrt(P / c) + R0
 // P < 0 : R = R0
 float normalizedOLog2ToRelativeSceneLinear( float x) {
-	float out;
-	if (x >= 0.208555316)
+
+    const float Pt    = 0.208555316;
+    const float delta = 0.69336945;
+    const float gamma = 0.08550479;
+    const float beta  = 0.00964052;
+    const float c     = 47.28711236;
+    const float R0    = -0.05641088;
+
+    float out;
+	if (x >= Pt)
 	{
-		out = exp((x - 0.69336945) / 0.08550479 * log(2.0)) - 0.00964052;
+        out = pow(2.0, (x - delta) / gamma) - beta;
 	}
 	else if (x >= 0.0)
 	{
-		out = sqrt(x / 47.28711236) - 0.05641088;
+		out = sqrt(x / c) + R0;
 	}
 	else
 	{
-		out = -0.05641088;
+		out = R0;
 	}
 	return out;
 }

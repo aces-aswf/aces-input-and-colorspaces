@@ -35,14 +35,21 @@ const float ACES_TO_REC2020_MAT[3][3] = calculate_rgb_to_rgb_matrix(AP0,
 
 // OLog2 Curve Encoding Function
 float relativeSceneLinearToNormalizedOLog2( float x) {
+
+    const float delta = 0.69336945;
+    const float gamma = 0.08550479;
+    const float beta  = 0.00964052;
+    const float c     = 47.28711236;
+    const float R0    = -0.05641088;
+
 	float out;
 	if (x >= 0.01)
 	{
-		out = 0.08550479 * log(x + 0.00964052) / log(2.0) + 0.69336945;
+        out = gamma * log2(x + beta) + delta;
 	}
-	else if (x >= -0.05641088)
+	else if (x >= R0)
 	{
-		out = 47.28711236 * (x + 0.05641088) * (x + 0.05641088);
+        out = c * (x - R0) * (x - R0);
 	}
 	else
 	{
