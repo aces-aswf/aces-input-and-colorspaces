@@ -30,7 +30,8 @@ const Chromaticities REC2020_PRI =
 
 // ACES -to- ITU-R BT.2020 conversion matrix
 const float ACES_TO_REC2020_MAT[3][3] = calculate_rgb_to_rgb_matrix(AP0, 
-                                                                    REC2020_PRI);
+                                                                    REC2020_PRI,
+                                                                    CONE_RESP_MAT_CAT02);
 
 // OLog2 Curve Encoding Function
 float relativeSceneLinearToNormalizedOLog2( float x) {

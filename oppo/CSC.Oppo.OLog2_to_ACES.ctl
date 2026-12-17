@@ -29,7 +29,9 @@ const Chromaticities REC2020_PRI =
         {0.31270, 0.32900}};
 
 // ITU-R BT.2020 -to- ACES conversion matrix
-const float REC2020_2_ACES_MAT[3][3] = calculate_rgb_to_rgb_matrix(REC2020_PRI, AP0);
+const float REC2020_2_ACES_MAT[3][3] = calculate_rgb_to_rgb_matrix(REC2020_PRI, 
+                                                                   AP0,
+                                                                   CONE_RESP_MAT_CAT02);
 
 // O-Log2 Curve Decoding Function
 // P >= Pt : R = 2^((P - delta) / gamma) - beta
