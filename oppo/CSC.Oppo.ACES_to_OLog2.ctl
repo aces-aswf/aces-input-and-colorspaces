@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright Contributors to the ACES Project.
 
-// <ACEStransformID>urn:ampas:aces:transformId:v2.0:CSC.oppo.ACES_to_O-Log2_BT2020.a2.v3</ACEStransformID>
+// <ACEStransformID>urn:ampas:aces:transformId:v2.0:CSC.Oppo.ACES_to_O-Log2_BT2020.a2.v3</ACEStransformID>
 // <ACESuserName>ACES2065-1 to O-Log2</ACESuserName>
 
 //
-// ACES Color Space Conversion - ACES2065-1 to oppo O-Log2 (v3)
+// ACES Color Space Conversion - ACES2065-1 to OPPO O-Log2 (v3)
 //
 // converts ACES2065-1 (AP0 w/ linear encoding) to
 //          O-Log2 (O-Log2 v3 w/ Rec.2020 encoding) 
